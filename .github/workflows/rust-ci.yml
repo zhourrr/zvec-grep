@@ -52,7 +52,17 @@ env:
   CARGO_INCREMENTAL: "0"
 
 jobs:
+  verify-lite-fork:
+    if: github.repository == 'zhourrr/zvec-grep' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/ci/lite-verify-d93e92b'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/rust-lite-publish.yml
+    with:
+      publish: false
+      dist_tag: rust-canary
+
   source:
+    if: github.ref != 'refs/heads/ci/lite-verify-d93e92b'
     name: Resolve source and test platforms
     runs-on: ubuntu-latest
     permissions:
