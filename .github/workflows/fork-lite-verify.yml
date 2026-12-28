@@ -1,0 +1,16 @@
+name: Verify Lite on fork (no publication)
+
+on:
+  push:
+    branches: [ci/lite-verify-d93e92b]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'zhourrr/zvec-grep'
+    uses: ./.github/workflows/rust-lite-publish.yml
+    with:
+      publish: false
+      dist_tag: rust-canary

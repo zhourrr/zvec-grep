@@ -1,6 +1,14 @@
 name: Publish Lite to npm
 
 on:
+  workflow_call:
+    inputs:
+      publish:
+        type: boolean
+        required: true
+      dist_tag:
+        type: string
+        required: true
   workflow_dispatch:
     inputs:
       publish:
@@ -163,7 +171,6 @@ jobs:
     runs-on: ubuntu-22.04
     permissions: &publish-permissions
       contents: read
-      id-token: write
     steps:
       - *checkout
       - &registry
